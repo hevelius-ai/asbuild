@@ -15,7 +15,7 @@ Current state only. Times in UTC. Read first in every session. Skills: `engineer
 
 ## Open pull requests and merge order
 
-1. `docs/check-prompt` (D63, draft): the check prompt page, the report page, one README line and these records.
+1. #61 `docs/check-prompt` (D63, draft): the check prompt page, the report page, one README line and these records.
 
 ## Running jobs
 
