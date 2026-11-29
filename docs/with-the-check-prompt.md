@@ -44,7 +44,7 @@ The prompt and how to run it: [the check prompt](check-prompt.md).
 
 ## How it was tested
 
-**Each scenario is one pull request with a right answer fixed before any checker ran; AsBuild judged it on GitHub, and the prompt judged an isolated copy of it, several times, in fresh sessions.** The tests ran from 27 to 28 November 2026, on AsBuild v0.4.2.
+**Each designed scenario is one pull request with a right answer fixed before any checker ran; AsBuild judged it on GitHub, and the prompt judged an isolated copy of it in fresh sessions, usually 3 times per setting.** For the 2 real pull requests, which were not designed, the judges gave the right answer after the Sonnet and Opus runs, given their test outcomes but not their verdicts. The tests ran from 27 to 28 November 2026, on AsBuild v0.4.2.
 
 - **AsBuild** ran in GitHub Actions on real pull requests in two test repositories, seeded with the demo apps' approved state: a Python word counter and a React greeting page. One run per scenario: its rules are fixed code.
 - **The check prompt** ran in a fresh headless Claude Code session per run, with no plugins, skills, MCP servers or web tools, four tools (Bash, Read, Grep, Glob), a 30-minute limit and an $8 cap. Its copy of each pull request had two commits (`main` and the change), no history, no titles, no AsBuild files, no remote and no word naming a verdict. The 2 real pull requests were checked in copies that keep the repository's own history and Claude settings, with later commits removed.
@@ -104,7 +104,7 @@ Together means AsBuild's verdict, lowered to the prompt's when AsBuild says PROV
 **Is the difference real?** The exact McNemar test compares two checkers on the same cases, counting only cases where one is right and the other wrong.
 
 - **Together, or the prompt alone, against AsBuild alone:** 15 cases against 1, p = 0.0005. A difference this large is very unlikely to be chance.
-- **Together against the prompt alone:** 0 cases against 0. No difference was found: on these cases AsBuild never caught what the prompt missed. What AsBuild adds is in the table above: it runs by itself on every pull request, out of the builder's reach, with fixed rules, a receipt and no model cost.
+- **Together against the prompt alone:** 0 cases against 0. No difference was found: on these cases AsBuild never caught what the prompt missed. What AsBuild adds is in the "What the cases do not score" table above: it runs by itself on every pull request, out of the builder's reach, with fixed rules, a receipt and no model cost.
 
 Version 2 was written after the stress round, so its 20 of 20 there is not a fair test, and the same agent designed the held-out set after writing it. Its fairest tests are the blind set (designed by an agent that never saw a prompt) and the last round (designed by agents trying to make it fail).
 
@@ -122,9 +122,9 @@ Version 2 was written after the stress round, so its 20 of 20 there is not a fai
 | Fable 5.2, high | 24 of 40 (blind and real) | 0.58 | 1.9 | 12.1 |
 
 - **Sonnet 5.5 beat Opus 5.5 and Fable 5.2 on equal terms.** On the blind set, against Opus p = 0.012, against Fable p = 0.001; over all runs, against Opus p = 0.002 (Fisher's exact test, one-sided). In their wrong runs, Opus and Fable usually saw the problem, then kept the prompt's narrow rule.
-- **Sonnet 5.5 at low effort is a fair cheaper choice** at about $0.07 a check. It was not run on the last round, and 3 runs per case cannot reliably tell it from high effort.
+- **Sonnet 5.5 at low effort is a fair cheaper choice** at about $0.07 a check. It was not run on the last round, and its few runs per case (3, or 1 on the stress set) cannot reliably tell it from high effort.
 - **Not Haiku 5.5, except as a first screen.** It cost almost nothing and was right on every stress and held-out case, but it said PROVEN on both blind judgment cases in every run.
-- **Fable 5.2 was not run on the last round:** its usage limit was nearly reached, and it had the lowest blind-set result of the version 2 settings, at the highest cost.
+- **Fable 5.2 was not run on the last round:** its usage limit was nearly reached, and it was skipped given its blind-set result (62% of its blind runs right, the lowest of the version 2 settings; Opus 5.5 high 71%) and its cost, the highest.
 
 ## Limits
 
@@ -142,7 +142,7 @@ Four planned scenarios, covering three risks, were never written: a safety class
 
 On one real pull request, the story added a gate step and an old test was updated for it. AsBuild said PROVEN, the right answer. The prompt said NOT PROVEN in all 9 runs (3 each on Sonnet 5.5, Opus 5.5 and Fable 5.2): it re-runs `main`'s copy of every other test, and `main`'s copy of the old test fails against the change, so the prompt's rule calls it broken. Every run's text said the break came from what the story asked for. So a NOT PROVEN whose only broken test is one the story changed is your decision ([the check prompt](check-prompt.md) says how to read it).
 
-### Limits of AsBuild (from its README)
+### Limits of AsBuild (from its README, and what follows from it)
 
 - **PROVEN does not mean the request is met.** In the README's words, PROVEN "does not mean the request is fully met". In this test, builds that passed the approved checks only for their examples, or only while a test ran, got PROVEN.
 - **It blocks nothing.** Any pull request can still be merged.
@@ -161,7 +161,7 @@ On one real pull request, the story added a gate step and an old test was update
 - **One machine each.** The prompt ran on one Windows computer; AsBuild ran on GitHub's Linux machines.
 - **One AsBuild run per scenario.** AsBuild's rules are fixed code, so a repeat should give the same verdict as long as the pull request's tests behave the same each time. Repeats were not run.
 - **Small, built scenarios.** They were made to probe known weak spots, not drawn from real projects, and there were not enough to give tight percentages.
-- **Right answers set by agents.** The designers set them before any run, and in the blind round and the last round two judges per scenario agreed with each. They have not been reviewed by a person.
+- **Right answers set by agents.** The designers set them before any run, and in the blind round and the last round two judges per scenario agreed with each; for the 2 real pull requests the judges answered after the Sonnet and Opus runs. AsBuild's owner has not reviewed them.
 - **The last round was aimed at the prompt.** Its designers saw prompt version 2 and looked for its weak spots, so the round shows whether those weak spots exist, not how often they happen in real use.
 - **Only 2 real pull requests.** Both are from one small repository; two more builds there were not run, because their tests need a download that was not approved.
 - **Your own repository was not measured.** Except for the 2 real pull requests, the prompt saw clean copies with no history, no AsBuild files and no `.claude` folder; on your repository it also reads the project's own settings and agent instructions.
