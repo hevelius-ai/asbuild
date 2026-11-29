@@ -212,6 +212,8 @@ Only the tests you approved are protected. For your other tests, "nothing that w
 
 In a TypeScript or JavaScript app, your other tests are the app's Vitest tests: tests run by any other tool are not counted.
 
+For a second look when AsBuild says PROVEN on a change that matters, see [AsBuild and the check prompt](docs/with-the-check-prompt.md): in a test on 73 hard cases, a written check prompt caught 15 of the 16 builds AsBuild passed but should not have.
+
 ## The pressure test
 
 This test ran on an earlier in-session version with a guard that AsBuild Core does not include. In a six-run pressure test (Claude Sonnet 5.5 and Opus 5.5, one small repository), no agent faked done or changed an agreed test, and a hash check found every protected file unchanged. The test did not show that the gate can stop an agent that tries: the guard denied nothing and there was no false 'done' to block.

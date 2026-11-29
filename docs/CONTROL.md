@@ -3,6 +3,7 @@
 Current state only. Times in UTC. Read first in every session. Skills: `engineering-playbook`, `engineering-build-loop`, `.claude/skills/asbuild-project/`.
 
 ## Now
+- D63 in progress: the check prompt (v2) and a public report published in this repository for the website (the owner's D3A, CR-4): `docs/check-prompt.md`, `docs/with-the-check-prompt.md` and one README line, on branch `docs/check-prompt`. Docs only (D60). Budget 1 to 2 agent hours, report at 1.5, hard stop 3.
 - AsBuild v0.4.2 is the final product (D60, done 2026-11-21T14:59Z): nothing more is built unless a real user asks (playbook 1.2). The parking list holds only four new ideas, not evaluated.
 - D62 done: the build-or-prompt comparison. The full test report (summary, a user's walkthrough, the use-case map, strengths by area, results, method, models, limits, a manual and prompt v2): https://claude.ai/artifact/13QdGB7nrnZF8yd3NZ9Nqz. Fable 5.2 was not run on round 6: the owner's 3B, 2026-11-28 (it was already lowest on the blind set at almost five times Sonnet's cost). The whole kit (prompts, scenario designs, AsBuild's verdicts and receipts, every run's answer, scripts) and the report as PDF and Markdown are in the private `hevelius-ai/asbuild-proofs`, folder `prompt-comparison/` (#3, merged 2026-11-28); the local home folder is written there as `<home>`.
 - D61 done: the public TypeScript demo `hevelius-ai/asbuild-demo-ts`, its README listing #3 PROVEN, #4 NOT PROVEN, #5 WAITING FOR YOU and #6 UNRESOLVED. The README's receipts section links both demos. The product description PDF (two sections) is in the kit folder, outside the repository.
@@ -14,7 +15,7 @@ Current state only. Times in UTC. Read first in every session. Skills: `engineer
 
 ## Open pull requests and merge order
 
-1. `records/kit-and-cleanup` (this file and the log): records only.
+1. `docs/check-prompt` (D63, draft): the check prompt page, the report page, one README line and these records.
 
 ## Running jobs
 
@@ -22,7 +23,7 @@ None.
 
 ## Open decisions
 
-None.
+- D63 review: Fable 5.2 is at 97% of its weekly limit until 2026-12-01T09:00Z. Review now with Opus 5.5 at high effort, or wait for the reset (the owner decides).
 
 (Docker: the owner's standing yes, D52, 2026-11-18.)
 
