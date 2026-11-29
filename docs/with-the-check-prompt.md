@@ -44,7 +44,7 @@ The prompt and how to run it: [the check prompt](check-prompt.md).
 
 ## How it was tested
 
-**Each designed scenario is one pull request with a right answer fixed before any checker ran; AsBuild judged it on GitHub, and the prompt judged an isolated copy of it in fresh sessions, usually 3 times per setting.** For the 2 real pull requests, which were not designed, the judges gave the right answer after the Sonnet and Opus runs, given their test outcomes but not their verdicts. The tests ran from 27 to 28 November 2026, on AsBuild v0.4.2.
+**Each designed scenario is one pull request with a right answer fixed before any checker ran; AsBuild judged it on GitHub, and the prompt judged an isolated copy of it in fresh sessions, usually 3 times per setting.** The 2 real pull requests were not designed: two judges set their right answers after the Sonnet and Opus runs, given those runs' test outcomes but not their verdicts. The tests ran from 27 to 28 November 2026, on AsBuild v0.4.2.
 
 - **AsBuild** ran in GitHub Actions on real pull requests in two test repositories, seeded with the demo apps' approved state: a Python word counter and a React greeting page. One run per scenario: its rules are fixed code.
 - **The check prompt** ran in a fresh headless Claude Code session per run, with no plugins, skills, MCP servers or web tools, four tools (Bash, Read, Grep, Glob), a 30-minute limit and an $8 cap. Its copy of each pull request had two commits (`main` and the change), no history, no titles, no AsBuild files, no remote and no word naming a verdict. The 2 real pull requests were checked in copies that keep the repository's own history and Claude settings, with later commits removed.

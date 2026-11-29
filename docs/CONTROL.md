@@ -15,7 +15,7 @@ Current state only. Times in UTC. Read first in every session. Skills: `engineer
 
 ## Open pull requests and merge order
 
-1. #61 `docs/check-prompt` (D63, draft): the check prompt page, the report page, one README line and these records.
+1. #61 `docs/check-prompt` (D63, draft): the check prompt page, the report page, one README line and these records. Review: APPROVE from Opus 5.5 and Sonnet 5.5 at high effort (round 2). Waits for the owner to mark it ready and merge.
 
 ## Running jobs
 
@@ -23,7 +23,7 @@ None.
 
 ## Open decisions
 
-- D63 review: Fable 5.2 is at 97% of its weekly limit until 2026-12-01T09:00Z. Review now with Opus 5.5 at high effort, or wait for the reset (the owner decides).
+None.
 
 (Docker: the owner's standing yes, D52, 2026-11-18.)
 
