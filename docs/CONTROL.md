@@ -22,7 +22,7 @@ None.
 
 ## Open decisions
 
-- 1A or 1B: keep AsBuild as is, or add the re-run of `main`'s copy of the other tests (a deleted, skipped or rewritten test that now fails gets WAITING FOR YOU). Round 6 adds evidence both ways: it would have caught R08, and it would have flagged the correct real build #8 for the owner's decision.
+None.
 
 (Docker: the owner's standing yes, D52, 2026-11-18.)
 
